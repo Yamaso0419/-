@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midnight Chase | 逃走中</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #050505;
+            color: #fff;
+            font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #game-container {
+            position: relative;
+            width: 400px;
+            height: 600px;
+            background: #1a1a1a;
+            border: 3px solid #333;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        #ui-layer {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            pointer-events: none;
+        }
+
+        .score { font-size: 20px; font-weight: bold; color: #00ffcc; }
+
+        #overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 { color: #ff4444; margin-bottom: 5px; }
+        p { font-size: 14px; margin-bottom: 20px; }
+        
+        button {
+            padding: 10px 30px;
+            font-size: 18px;
+            background: #ff4444;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover { background: #cc0000; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <div id="ui-layer">
+        <div class="score">SCORE: <span id="scoreVal">0</span></div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+    
+    <div id="overlay">
+        <h1 id="statusTitle">逃走開始</h1>
+        <p id="statusDesc">マウスかタッチで操作！<br>ヤンキーに捕まらずに星を集めろ！</p>
+        <button onclick="initGame()">スタート</button>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const scoreVal = document.getElementById('scoreVal');
+    const overlay = document.getElementById('overlay');
+    const statusTitle = document.getElementById('statusTitle');
+
+    canvas.width = 400;
+    canvas.height =
